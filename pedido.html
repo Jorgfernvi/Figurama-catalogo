@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoja de pedido Figurama</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#17181a;background:#eceae6}
+.tool{max-width:820px;margin:0 auto;padding:20px 16px}
+h1{font-size:22px;margin:0 0 6px}.tool p{margin:0 0 10px;color:#555}
+textarea{width:100%;min-height:170px;font:15px system-ui,sans-serif;padding:10px;border:1px solid #bbb;border-radius:8px}
+.btns{display:flex;gap:10px;margin:10px 0 20px;flex-wrap:wrap}
+button{height:46px;padding:0 20px;border-radius:8px;border:0;font:600 16px system-ui,sans-serif;cursor:pointer;background:#17181a;color:#fff}
+button.alt{background:#fff;color:#17181a;border:1px solid #bbb}
+.sheet{background:#fff;max-width:820px;margin:0 auto 30px;padding:32px 36px;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #ff6a1a;padding-bottom:12px;margin-bottom:16px;gap:12px}
+.hd b{font-size:22px}.hd .code{font-size:20px;font-weight:700;text-align:right}.hd small{display:block;color:#666;font-weight:400;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-bottom:18px}
+.grid div span{display:block;font-size:12px;color:#666}.grid div{font-size:15px}
+table{width:100%;border-collapse:collapse;margin-bottom:14px}th,td{border-bottom:1px solid #ddd;padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:12px;color:#666;font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}td.ck{width:28px}
+.box{display:inline-block;width:16px;height:16px;border:1.5px solid #333;border-radius:3px}
+.tot{display:flex;justify-content:flex-end;gap:20px;font-size:18px;font-weight:700;margin-bottom:18px}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.foot div{border-top:1px solid #999;padding-top:6px;font-size:12px;color:#555}
+.note{background:#f6f4f0;padding:10px 12px;border-radius:6px;margin-bottom:12px}
+.empty{color:#888;text-align:center;padding:40px 0}
+@media print{body{background:#fff}.tool{display:none}.sheet{box-shadow:none;margin:0;padding:0;max-width:none}@page{size:A5;margin:12mm}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.sheet{padding:20px}}
+</style></head><body>
+<div class="tool">
+<h1>Hoja de pedido</h1>
+<p>Copia el mensaje de pedido que te llegó por WhatsApp, pégalo aquí y presiona Imprimir.</p>
+<textarea id="in" placeholder="Pega aquí el mensaje *HOJA DE PEDIDO - Figurama Studio* ..."></textarea>
+<div class="btns"><button id="pr" type="button">Imprimir</button><button class="alt" id="cl" type="button">Limpiar</button></div>
+</div>
+<div class="sheet" id="out"><p class="empty">La hoja aparecerá aquí al pegar el mensaje.</p></div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const inp=document.getElementById("in"),out=document.getElementById("out");
+function parse(t){
+  const L=t.replace(/\*/g,"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean),f={},items=[];let comments="";
+  for(const l of L){
+    const m=l.match(/^\d+\.\s*(.+?)\s*\(([^)]+)\)\s*x(\d+)(.*)$/);
+    if(m){const rest=m[4].split("|").map(s=>s.trim()).filter(Boolean);const it={name:m[1],sku:m[2],q:m[3],col:"",txt:"",price:""};
+      for(const r of rest){if(/^color:/i.test(r))it.col=r.replace(/^color:\s*/i,"");else if(/^texto:/i.test(r))it.txt=r.replace(/^texto:\s*/i,"").replace(/^"|"$/g,"");else if(/^S\//.test(r))it.price=r}
+      items.push(it);continue}
+    const k=l.match(/^([^:]{2,30}):\s*(.*)$/);if(k){f[k[1].toLowerCase()]=k[2];if(/^comentarios/i.test(k[1]))comments=k[2]}
+  }
+  return{f,items,comments}}
+function render(){
+  const t=inp.value.trim();if(!t){out.innerHTML='<p class="empty">La hoja aparecerá aquí al pegar el mensaje.</p>';return}
+  const {f,items,comments}=parse(t),g=k=>esc(f[k]||"");
+  const row=(l,v,must)=>v||must?`<div><span>${l}</span>${v||'<i style="display:block;border-bottom:1px solid #999;height:20px"></i>'}</div>`:"";
+  const today=new Date().toLocaleDateString("es-PE");
+  out.innerHTML=`<div class="hd"><div><b>Figurama Studio</b><small>Hoja de pedido · impresión 3D</small></div><div class="code">${g("pedido")||"Sin código"}<small>Impreso el ${esc(today)}</small></div></div>
+  <div class="grid">${row("Cliente",g("nombre"),1)}${row("Celular",g("celular"),1)}${row("Entrega",g("entrega"))}${row("Lo necesita para",g("lo necesita para"))}${row("Dirección",g("dirección"),/deliv/i.test(f["entrega"]||""))}${row("Distrito",g("distrito"),/deliv/i.test(f["entrega"]||""))}${row("Referencia",g("referencia"))}${row("Entrega estimada",g("entrega estimada"))}</div>
+  <table><thead><tr><th class="ck">Listo</th><th>Producto</th><th>SKU</th><th class="n">Cant.</th><th>Color / texto</th><th class="n">Importe</th></tr></thead><tbody>
+  ${items.map(i=>`<tr><td class="ck"><span class="box"></span></td><td>${esc(i.name)}</td><td>${esc(i.sku)}</td><td class="n">${esc(i.q)}</td><td>${esc([i.col,i.txt&&'"'+i.txt+'"'].filter(Boolean).join(" · ")||"Según diseño")}</td><td class="n">${esc(i.price)}</td></tr>`).join("")||'<tr><td colspan="6">No se encontraron productos en el mensaje.</td></tr>'}
+  </tbody></table>
+  <div class="tot"><span>Total</span><span>${g("total referencial")}</span></div>
+  ${comments?`<div class="note"><b>Comentarios:</b> ${esc(comments)}</div>`:""}
+  <div class="foot"><div>Adelanto S/</div><div>Saldo S/</div><div>Fecha de entrega</div></div>`}
+inp.addEventListener("input",render);
+document.getElementById("pr").onclick=()=>{render();window.print()};
+document.getElementById("cl").onclick=()=>{inp.value="";render();inp.focus()};
+}
+</script></body></html>

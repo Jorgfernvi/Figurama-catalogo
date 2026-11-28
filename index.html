@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figurama Studio Catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal price list for a small 3D-printing studio
+   IDEA a printed studio lookbook: every piece is built from fine stacked layers, like the printer makes it
+   PICTURE header band with a large figure drawn in horizontal filament layers; each card gets its own layered mark
+   COLOUR graphite ground band, pure white body, filament orange accent, quiet warm greys
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: band with title left and layered figure right, then filters, then 4-col grid; phone: stacked, 1-2 cols */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121314);--ink:light-dark(#17181a,#eceae6);--mute:light-dark(#6a6c70,#a4a39f);--line:light-dark(#e6e4e0,#2a2b2e);--card:light-dark(#faf9f7,#1a1b1d);--band:light-dark(#1d1f22,#0b0c0d);--bandink:#f3f1ec;--acc:#ff6a1a;--acc2:light-dark(#c94a08,#ff8a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+header.band{background:radial-gradient(90% 120% at 75% 30%,#33373d,#16181b 70%);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.brand{font:700 15px Archivo,sans-serif;display:flex;align-items:center;gap:10px;margin-bottom:28px;color:#cfccc5}
+.brand i{width:14px;height:14px;background:var(--acc);border-radius:3px;display:inline-block}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-wrap:balance}
+.lead{color:#c9c6bf;max-width:46ch;margin:16px 0 26px}
+.facts{display:flex;flex-wrap:wrap;gap:28px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font:800 30px Archivo,sans-serif;color:#fff;white-space:nowrap}
+.facts span{font-size:13px;color:#a9a6a0}
+.fig{position:relative;min-height:360px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.tools{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;height:44px;padding:0 12px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#q{flex:1 1 220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 14px Inter,sans-serif;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{transition:transform .25s ease,box-shadow .25s ease;transform:perspective(900px);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.art{aspect-ratio:4/3;display:block;width:100%;background:radial-gradient(120% 90% at 30% 20%,light-dark(#ffffff,#2a2c30),light-dark(#e7e4de,#17181a));color:var(--ink)}
+.card:hover{transform:perspective(900px) rotateX(4deg) translateY(-4px);box-shadow:0 14px 28px -12px rgba(0,0,0,.35)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:13px;color:var(--mute)}
+.card h3{font-size:18px;font-weight:700;text-wrap:balance}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.price{font:800 24px Archivo,sans-serif;white-space:nowrap}
+.price small{font:500 14px Inter,sans-serif;color:var(--mute);margin-right:3px}
+.eta{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+.eta b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--acc2);background:color-mix(in srgb,var(--acc) 12%,transparent);padding:2px 8px;border-radius:999px}
+.empty{padding:48px 0;text-align:center;color:var(--mute)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--line)}
+.notes h2{font-size:20px;margin-bottom:8px}
+.notes p{margin:0;color:var(--mute);font-size:15px}
+footer{background:var(--band);color:#bdbab3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag.c{color:light-dark(#1f5fbf,#8fb6ff);background:color-mix(in srgb,#2a62d6 12%,transparent)}
+.add{font:600 15px Inter,sans-serif;height:44px;border-radius:8px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:10px}
+.add:hover{background:var(--acc);color:#111}
+.cartbtn{position:fixed;right:max(16px,3vw);bottom:18px;z-index:20;font:600 16px Inter,sans-serif;height:54px;padding:0 20px;border-radius:999px;border:0;background:var(--acc);color:#111;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;display:flex;gap:10px;align-items:center}
+.cartbtn[hidden]{display:none}
+.cartbtn b{background:#111;color:#fff;border-radius:999px;padding:2px 9px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;justify-content:center;align-items:flex-end}
+.ov[hidden]{display:none}
+.panel{background:var(--bg);color:var(--ink);width:min(520px,100%);max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:22px 20px 24px}
+@media(min-width:700px){.ov{align-items:center}.panel{border-radius:16px}}
+.panel h2{font-size:24px;margin-bottom:4px}
+.panel .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.panel label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.panel input,.panel textarea{width:100%}
+textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;padding:10px 12px;min-height:70px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;position:relative}
+.sw button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.swl{font-size:14px;color:var(--mute);margin-top:6px;min-height:1.4em}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.qty span{min-width:2ch;text-align:center;font-weight:600}
+.acts{display:flex;gap:10px;margin-top:20px}
+.acts>*{flex:1;height:48px;border-radius:10px;font:600 16px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.solid{background:var(--ink);color:var(--bg);border:0}
+.wsp{background:#1fa855;color:#fff;border:0}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li small{color:var(--mute);font-size:13px;grid-column:1}
+.li .rm{grid-column:2;grid-row:1/3;align-self:center;border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px;text-decoration:underline;min-height:44px}
+.tot{display:flex;justify-content:space-between;font:800 22px Archivo,sans-serif;margin-top:14px}
+.err{color:#d23b2f;font-size:14px;margin-top:8px;min-height:1.2em}
+.pal{display:flex;flex-wrap:wrap;gap:10px 18px}
+.pal span{display:flex;align-items:center;gap:8px;font-size:14px}
+.pal i{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:inline-block}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.fig{min-height:220px;order:-1}.brand{margin-bottom:16px}.notes{grid-template-columns:1fr}}
+@media(max-width:600px){.tools{position:static}}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:10px 12px 12px}.card h3{font-size:15px}.price{font-size:20px}.row{flex-direction:column;align-items:flex-start;gap:2px}.eta{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#hero{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <div class="brand"><i></i>Figurama Studio</div>
+      <h1>Catálogo de figuras y piezas impresas en 3D</h1>
+      <p class="lead">Precios fijos en soles y tiempo de entrega estimado para cada pieza. Todo se imprime a pedido en PLA y se puede personalizar en color.</p>
+      <div class="facts" id="facts"></div>
+    </div>
+    <div class="fig"><svg id="hero" aria-hidden="true"></svg></div>
+  </div>
+</header>
+<div class="tools">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Buscar figura o pieza" aria-label="Buscar">
+    <select id="sort" aria-label="Ordenar">
+      <option value="name">Orden alfabético</option>
+      <option value="pa">Precio: menor a mayor</option>
+      <option value="pd">Precio: mayor a menor</option>
+      <option value="d">Entrega más rápida</option>
+    </select>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+<main class="band">
+  <div class="wrap">
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:22px;margin-bottom:12px">Colores disponibles hoy</h2><div class="pal" id="pal"></div></div></section>
+<section class="band">
+  <div class="wrap notes">
+    <div><h2>Precios</h2><p>En soles (S/), por unidad e incluyen empaque. Pedidos de varias unidades o diseños especiales se cotizan aparte.</p></div>
+    <div><h2>Tiempo de entrega</h2><p>Días hábiles estimados según horas de impresión, acabado y armado de cada pieza. Las marcadas "En stock" pueden salir en 1 a 2 días.</p></div>
+    <div><h2>Personalización</h2><p>En las piezas marcadas "Personalizable" eliges color y puedes pedir un nombre o texto. Al enviar el pedido por WhatsApp confirmamos detalles y adelanto.</p></div>
+  </div>
+</section>
+<button class="cartbtn" id="cartbtn" type="button" hidden>Ver pedido <b id="cartn">0</b></button>
+<div class="ov" id="addov" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="addt">
+ <h2 id="addt"></h2><p class="sub" id="adds"></p>
+ <div id="colbox"><label>Color</label><div class="sw" id="sw"></div><div class="swl" id="swl">Elige un color</div>
+ <label for="txt">Nombre o texto (opcional)</label><input id="txt" maxlength="40" placeholder="Ej. Mariana"></div>
+ <label>Cantidad</label><div class="qty"><button type="button" id="qm" aria-label="Menos">−</button><span id="qv">1</span><button type="button" id="qp" aria-label="Más">+</button></div>
+ <div class="err" id="adderr"></div>
+ <div class="acts"><button class="ghost" type="button" id="addx">Cancelar</button><button class="solid" type="button" id="addok">Agregar al pedido</button></div>
+</div></div>
+<div class="ov" id="cartov" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="cartt">
+ <h2 id="cartt">Tu pedido</h2><p class="sub">Revisa y envíalo por WhatsApp. Te confirmamos precio final, entrega y adelanto.</p>
+ <div id="lines"></div><div class="tot"><span>Total referencial</span><span id="ctot"></span></div>
+ <label for="cname">Nombre y apellido *</label><input id="cname" maxlength="60" autocomplete="name" placeholder="Ej. Diego Ramírez">
+ <label for="cphone">Celular *</label><input id="cphone" type="tel" inputmode="tel" maxlength="15" autocomplete="tel" placeholder="Ej. 987 654 321">
+ <label for="cdel">Entrega *</label><select id="cdel" style="width:100%"><option value="Delivery">Delivery a domicilio</option><option value="Recojo">Recojo en taller</option></select>
+ <div id="addrbox"><label for="caddr">Dirección *</label><input id="caddr" maxlength="120" autocomplete="street-address" placeholder="Av. / Calle, número, dpto.">
+ <label for="cdist">Distrito *</label><input id="cdist" maxlength="40" placeholder="Ej. Surco">
+ <label for="cref">Referencia (opcional)</label><input id="cref" maxlength="100" placeholder="Ej. frente al parque"></div>
+ <label for="cdate">Fecha en que lo necesitas (opcional)</label><input id="cdate" type="date">
+ <div class="err" id="carterr"></div>
+ <label for="cnote">Comentarios (opcional)</label><textarea id="cnote" maxlength="300" placeholder="Algún detalle extra del pedido"></textarea>
+ <p class="sub" style="margin:10px 0 0;font-size:13px">* Obligatorio. El botón se activa cuando completas tus datos.</p>
+ <div class="acts"><button class="ghost" type="button" id="cartx">Seguir viendo</button><a class="wsp" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+</div></div>
+<footer class="band"><div class="wrap"><span>Figurama Studio · Impresión 3D</span><span id="upd"></span></div></footer>
+<script>
+const RAW=
+{"items": [{"sku": "FIG-004", "name": "Cable Organizador", "cat": "Hogar y regalos", "price": 10.0, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-005", "name": "Calendario", "cat": "Hogar y regalos", "price": 20.5, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-006", "name": "Pikachu Gengar", "cat": "Figuras y coleccionables", "price": 32.5, "days": 2, "stock": 2, "cus": false, "note": ""}, {"sku": "FIG-007", "name": "Calendario Volteo", "cat": "Hogar y regalos", "price": 30.0, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-008", "name": "Pokeball Pikachu", "cat": "Figuras y coleccionables", "price": 18.0, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-009", "name": "Pokeball Mewtwo", "cat": "Figuras y coleccionables", "price": 12.0, "days": 2, "stock": 4, "cus": true, "note": ""}, {"sku": "FIG-010", "name": "Pokeball Gengar", "cat": "Figuras y coleccionables", "price": 12.0, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-011", "name": "Pokeball Batman", "cat": "Figuras y coleccionables", "price": 11.0, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-012", "name": "Pokeball Yoshi", "cat": "Figuras y coleccionables", "price": 12.5, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-013", "name": "Charmander", "cat": "Figuras y coleccionables", "price": 35.5, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-014", "name": "Maceta corazon", "cat": "Hogar y regalos", "price": 5.0, "days": 2, "stock": 6, "cus": true, "note": ""}, {"sku": "FIG-015", "name": "Llavero mini photo", "cat": "Llaveros", "price": 3.0, "days": 2, "stock": 10, "cus": true, "note": ""}, {"sku": "FIG-016", "name": "Pokeball Rayquaza", "cat": "Figuras y coleccionables", "price": 17.5, "days": 2, "stock": 6, "cus": true, "note": ""}, {"sku": "FIG-017", "name": "Gengar Batman", "cat": "Figuras y coleccionables", "price": 28.5, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-018", "name": "Posavasos Starbucks", "cat": "Hogar y regalos", "price": 45.0, "days": 3, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-019", "name": "Portalapiceros pokebola", "cat": "Hogar y regalos", "price": 25.0, "days": 2, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-020", "name": "Pikachu Piccolo", "cat": "Figuras y coleccionables", "price": 51.5, "days": 3, "stock": 2, "cus": true, "note": ""}, {"sku": "FIG-021", "name": "Pikachu Goku", "cat": "Figuras y coleccionables", "price": 81.0, "days": 3, "stock": 2, "cus": false, "note": ""}, {"sku": "FIG-022", "name": "Pikachu Freezer", "cat": "Figuras y coleccionables", "price": 80.5, "days": 4, "stock": 2, "cus": false, "note": ""}, {"sku": "FIG-023", "name": "Hexadex Bulbasaur", "cat": "Figuras y coleccionables", "price": 37.0, "days": 2, "stock": 2, "cus": false, "note": ""}, {"sku": "FIG-027", "name": "Sudoku Gatos", "cat": "Hogar y regalos", "price": 32.5, "days": 2, "stock": 2, "cus": false, "note": ""}, {"sku": "FIG-028", "name": "Dispensador gatos", "cat": "Hogar y regalos", "price": 41.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-029", "name": "Bulbasaur 15cm", "cat": "Figuras y coleccionables", "price": 81.0, "days": 3, "stock": 2, "cus": false, "note": ""}, {"sku": "FIG-030", "name": "Raichu 15 cm", "cat": "Figuras y coleccionables", "price": 74.0, "days": 3, "stock": 2, "cus": false, "note": ""}, {"sku": "FIG-031", "name": "Lucario", "cat": "Figuras y coleccionables", "price": 72.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-032", "name": "Oshawott", "cat": "Figuras y coleccionables", "price": 49.5, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-033", "name": "Reloj HP", "cat": "Gamer", "price": 152.0, "days": 5, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-034", "name": "Gengar Gigamax", "cat": "Figuras y coleccionables", "price": 51.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-035", "name": "Charizard", "cat": "Figuras y coleccionables", "price": 74.5, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-036", "name": "Base DBZ Burger King 1", "cat": "Figuras y coleccionables", "price": 44.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-037", "name": "Base DBZ Burger King 2", "cat": "Figuras y coleccionables", "price": 33.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-038", "name": "Piccolo", "cat": "Figuras y coleccionables", "price": 58.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-039", "name": "Goku", "cat": "Figuras y coleccionables", "price": 42.5, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-040", "name": "Bills", "cat": "Figuras y coleccionables", "price": 35.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-044", "name": "Pikachu Luffy", "cat": "Figuras y coleccionables", "price": 99.5, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-045", "name": "Posavasos Monstera", "cat": "Hogar y regalos", "price": 72.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-046", "name": "Juego Ahorcado", "cat": "Hogar y regalos", "price": 87.5, "days": 4, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-047", "name": "Caja Ahorcado", "cat": "Hogar y regalos", "price": 50.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-048", "name": "Girasol Con Nombre", "cat": "Hogar y regalos", "price": 59.5, "days": 3, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-049", "name": "P-chan", "cat": "Figuras y coleccionables", "price": 24.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-050", "name": "Cuadro hunter x hunter", "cat": "Figuras y coleccionables", "price": 43.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-051", "name": "Espiritu lector", "cat": "Hogar y regalos", "price": 61.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-052", "name": "Soporte laptop", "cat": "Hogar y regalos", "price": 83.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-053", "name": "Fantasma de lata", "cat": "Hogar y regalos", "price": 25.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-054", "name": "Clicker corazon", "cat": "Gamer", "price": 18.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-055", "name": "Pinguino navideño", "cat": "Navidad", "price": 16.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-056", "name": "Oso navideño", "cat": "Navidad", "price": 12.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-057", "name": "Reno navideño", "cat": "Navidad", "price": 13.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-058", "name": "Papa Noel", "cat": "Navidad", "price": 18.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-059", "name": "Arbol navideño", "cat": "Navidad", "price": 13.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-060", "name": "Oso de nieve navideño", "cat": "Navidad", "price": 16.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-061", "name": "Galleta navideña", "cat": "Navidad", "price": 23.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-062", "name": "Papa noel 2", "cat": "Navidad", "price": 16.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-063", "name": "Escudo Madrid", "cat": "Hogar y regalos", "price": 7.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-064", "name": "Snoopy fantasma", "cat": "Figuras y coleccionables", "price": 30.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-065", "name": "Moto", "cat": "Hogar y regalos", "price": 20.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-066", "name": "Porta mando blastoise", "cat": "Figuras y coleccionables", "price": 101.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-067", "name": "Porta mando gomu gomu", "cat": "Figuras y coleccionables", "price": 91.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-068", "name": "Porta mando luffy", "cat": "Figuras y coleccionables", "price": 104.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-069", "name": "Porta mando pikachu", "cat": "Figuras y coleccionables", "price": 43.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-070", "name": "Porta foto", "cat": "Hogar y regalos", "price": 21.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-071", "name": "Bolso dior", "cat": "Hogar y regalos", "price": 124.0, "days": 4, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-072", "name": "Dracula termoformado", "cat": "Hogar y regalos", "price": 14.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-073", "name": "Fantasma termoformado", "cat": "Hogar y regalos", "price": 15.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-074", "name": "Clicker Cuadrada", "cat": "Gamer", "price": 4.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-075", "name": "Clicker stanley", "cat": "Gamer", "price": 6.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-076", "name": "Porta celular bob", "cat": "Hogar y regalos", "price": 8.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-077", "name": "Gatito VQ", "cat": "Hogar y regalos", "price": 30.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-078", "name": "Gatito VQ 150", "cat": "Hogar y regalos", "price": 38.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-079", "name": "Dulcera 1", "cat": "Hogar y regalos", "price": 7.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-080", "name": "Dulcera 2", "cat": "Hogar y regalos", "price": 15.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-081", "name": "Dulcera 3", "cat": "Hogar y regalos", "price": 18.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-083", "name": "Mascara", "cat": "Hogar y regalos", "price": 62.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-084", "name": "Funko Graduado", "cat": "Figuras y coleccionables", "price": 69.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-085", "name": "Gary", "cat": "Figuras y coleccionables", "price": 36.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-086", "name": "Patricio", "cat": "Figuras y coleccionables", "price": 99.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-087", "name": "Llavero Madrid", "cat": "Llaveros", "price": 6.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-088", "name": "Llavero Barca navideño", "cat": "Navidad", "price": 17.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-089", "name": "Llavero Roma navideño", "cat": "Navidad", "price": 17.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-090", "name": "Llavero Pisa navideño", "cat": "Navidad", "price": 18.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-091", "name": "Llavero Madrid navideño", "cat": "Navidad", "price": 17.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-092", "name": "Adornos Grinch", "cat": "Navidad", "price": 30.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-093", "name": "Bienvenida Grinch", "cat": "Navidad", "price": 17.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-094", "name": "Gnoma Trio Decorativo Peque", "cat": "Navidad", "price": 15.5, "days": 2, "stock": 0, "cus": false, "note": "11 cm"}, {"sku": "FIG-095", "name": "Muñeco de Nieve Trio Deco Peque", "cat": "Navidad", "price": 22.5, "days": 2, "stock": 0, "cus": false, "note": "11 cm"}, {"sku": "FIG-096", "name": "Reno Trio Peque", "cat": "Navidad", "price": 16.5, "days": 2, "stock": 0, "cus": false, "note": "13 cm"}, {"sku": "FIG-097", "name": "Gnoma Trio Decorativo Med", "cat": "Navidad", "price": 26.5, "days": 2, "stock": 0, "cus": false, "note": "19cm"}, {"sku": "FIG-098", "name": "Muñeco de Nieve Trio Deco Med", "cat": "Navidad", "price": 38.5, "days": 2, "stock": 0, "cus": false, "note": "17cm"}, {"sku": "FIG-099", "name": "Reno Trio Med", "cat": "Navidad", "price": 20.0, "days": 2, "stock": 0, "cus": false, "note": "18cm"}, {"sku": "FIG-100", "name": "Sagrada Familia", "cat": "Navidad", "price": 57.5, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-101", "name": "Bandeja", "cat": "Hogar y regalos", "price": 17.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-102", "name": "Llaveros Mariana", "cat": "Llaveros", "price": 112.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-103", "name": "Lizzy", "cat": "Figuras y coleccionables", "price": 207.0, "days": 9, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-104", "name": "Colgantes Mickey", "cat": "Navidad", "price": 55.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-105", "name": "Porta Paneton Santa", "cat": "Navidad", "price": 64.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-107", "name": "Porta Paneton Duende", "cat": "Navidad", "price": 73.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-108", "name": "Trofeo Dota", "cat": "Figuras y coleccionables", "price": 63.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-109", "name": "Adornos Personalizados", "cat": "Navidad", "price": 28.0, "days": 2, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-110", "name": "Feliz Natal", "cat": "Navidad", "price": 13.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-111", "name": "Posavasos navideños", "cat": "Navidad", "price": 53.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-112", "name": "Servilletero navideño", "cat": "Navidad", "price": 19.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-113", "name": "Corona Personalizada", "cat": "Navidad", "price": 11.5, "days": 2, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-114", "name": "Coleccion de 9 adornos", "cat": "Navidad", "price": 31.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-115", "name": "Esferas en espiral", "cat": "Navidad", "price": 31.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-116", "name": "Copos de Nieve", "cat": "Navidad", "price": 23.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-117", "name": "Arbol Tejido", "cat": "Navidad", "price": 43.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-119", "name": "Sagrada Familia", "cat": "Navidad", "price": 20.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-120", "name": "Cascanueces", "cat": "Navidad", "price": 48.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-121", "name": "Bts Navidad", "cat": "Navidad", "price": 20.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-122", "name": "Pata gato", "cat": "Mascotas", "price": 10.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-123", "name": "Para Perro", "cat": "Mascotas", "price": 13.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-124", "name": "Comedero Mascota", "cat": "Mascotas", "price": 36.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-125", "name": "Porta Lentes", "cat": "Hogar y regalos", "price": 25.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-126", "name": "Gnomos Saltando", "cat": "Navidad", "price": 44.0, "days": 3, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-127", "name": "Portavelas gnomo", "cat": "Navidad", "price": 19.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-128", "name": "Portavelas muñeco de nieve", "cat": "Navidad", "price": 51.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-129", "name": "Reno despiezado", "cat": "Navidad", "price": 21.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-130", "name": "Personalizado 1", "cat": "Navidad", "price": 9.0, "days": 2, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-131", "name": "Papa Noel con nombre", "cat": "Navidad", "price": 11.5, "days": 2, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-132", "name": "Casa con nombre", "cat": "Navidad", "price": 16.5, "days": 2, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-133", "name": "8 colgantes personalizados", "cat": "Navidad", "price": 16.5, "days": 2, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-134", "name": "Arbol personas", "cat": "Navidad", "price": 48.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-135", "name": "Gatos personalizados", "cat": "Mascotas", "price": 9.0, "days": 2, "stock": 0, "cus": true, "note": ""}, {"sku": "FIG-136", "name": "Porta Mando GTA", "cat": "Gamer", "price": 132.5, "days": 4, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-137", "name": "PortaVasos Arbol de Navidad", "cat": "Navidad", "price": 32.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-138", "name": "Comedero Cumbre 124 mm", "cat": "Mascotas", "price": 76.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-146", "name": "Porta correa Perros", "cat": "Mascotas", "price": 34.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-147", "name": "Porta Retratos", "cat": "Hogar y regalos", "price": 21.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-149", "name": "Lampara espiral rayada", "cat": "Hogar y regalos", "price": 125.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-150", "name": "Gatos", "cat": "Mascotas", "price": 7.5, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-151", "name": "Cabaña", "cat": "Hogar y regalos", "price": 72.0, "days": 2, "stock": 0, "cus": false, "note": ""}, {"sku": "FIG-152", "name": "Unicornio Personalizado", "cat": "Hogar y regalos", "price": 161.5, "days": 3, "stock": 0, "cus": true, "note": ""}], "colors": [{"n": "Morado", "m": ["Hyper PLA+"]}, {"n": "Amarillo", "m": ["Hyper PLA+"]}, {"n": "Gris", "m": ["Hyper PLA+"]}, {"n": "Naranja", "m": ["Hyper PLA+", "PLA"]}, {"n": "Blanco", "m": ["CR-PLA", "PETG", "PLA"]}, {"n": "Negro", "m": ["CR-PLA"]}, {"n": "Marron", "m": ["PLA-Basic"]}, {"n": "Verde", "m": ["Hyper PLA+", "PLA"]}, {"n": "Aqua", "m": ["PLA-Basic"]}, {"n": "Rojo", "m": ["Ender-PLA+", "PLA"]}, {"n": "Verde Grass", "m": ["Hyper PLA+"]}, {"n": "Rosado", "m": ["Hyper PLA+"]}, {"n": "Arena Desierto", "m": ["PLA"]}, {"n": "Azul", "m": ["PLA"]}, {"n": "Naranja Calabaza", "m": ["PLA"]}, {"n": "Turquesa", "m": ["PLA"]}, {"n": "Verde Oscuro", "m": ["PETG"]}, {"n": "Marron cacao", "m": ["PLA"]}, {"n": "Oro", "m": ["PLA"]}, {"n": "Violeta", "m": ["PLA"]}, {"n": "Beige", "m": ["PLA"]}]};
+{
+const DATA=RAW.items,COLORS=RAW.colors;
+const WSP="51950006758"; /* número de WhatsApp con código de país, solo dígitos. Ej: 51987654321 */
+let UPDATED="28/11/2026";
+const API=""; /* URL /exec del script de Google. Vacío = usa los datos incluidos en la página */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const PAL={"Navidad":["#c8322b","#2f7a4b"],"Figuras y coleccionables":["#ffb400","#7046b8"],"Hogar y regalos":["#ff6a1a","#3c3f45"],"Mascotas":["#c9a27a","#6b4a33"],"Gamer":["#2a62d6","#17181a"],"Llaveros":["#e04b8a","#ffb400"]};
+let CATS=[];
+let cat="Todas";
+const money=n=>n.toFixed(2).replace(/\.00$/,"");
+/* layered mark: a silhouette sliced into print layers; shape chosen from the sku */
+const shapes=[
+ y=>36*Math.sqrt(Math.max(0,1-((y-50)/36)**2)),            /* sphere */
+ y=>y<40?22*Math.sqrt(Math.max(0,1-((y-26)/16)**2)):30*Math.sqrt(Math.max(0,1-((y-64)/26)**2)), /* figure */
+ y=>12+ (y/90)*28,                                         /* cone / tree */
+ y=>y<22?14:34,                                            /* pot */
+];
+function shade(c,k){const n=parseInt(c.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k>0?v+(255-v)*k:v*(1+k))));return `rgb(${f(r)},${f(g)},${f(b)})`}
+function solid(f,cx,top,bot,sc,a,b,id,rows,acc){
+  /* stacked extruded discs, lit from the upper left, to read as a printed solid */
+  let defs=`<defs><linearGradient id="${id}a" x1="0" x2="1"><stop offset="0" stop-color="${shade(a,.35)}"/><stop offset=".45" stop-color="${a}"/><stop offset="1" stop-color="${shade(a,-.45)}"/></linearGradient><linearGradient id="${id}b" x1="0" x2="1"><stop offset="0" stop-color="${shade(b,.3)}"/><stop offset="1" stop-color="${shade(b,-.45)}"/></linearGradient></defs>`;
+  let out="",st=(bot-top)/rows,last=null;
+  for(let i=rows-1;i>=0;i--){const y=top+i*st,u=(i+.5)/rows*100,hw=f(u)*sc;if(hw<1)continue;
+    const ry=Math.max(1.5,hw*.32),fill=(i%acc===acc-1)?`url(#${id}b)`:`url(#${id}a)`;
+    out+=`<path d="M${cx-hw} ${y}v${st*.98}a${hw} ${ry} 0 0 0 ${hw*2} 0v${-st*.98}z" fill="${fill}"/>`;last={y,hw,ry,i}}
+  if(last){const k=(last.i%acc===acc-1)?b:a;out+=`<ellipse cx="${cx}" cy="${last.y}" rx="${last.hw}" ry="${last.ry}" fill="${shade(k,.45)}"/>`}
+  return defs+out}
+function mark(d,w,h){
+  const [a,b]=PAL[d.cat]||["#ff6a1a","#3c3f45"];
+  const k=parseInt(d.sku.slice(4),10)||0,f=shapes[k%shapes.length];
+  const bed=`<path d="M${w*.12} ${h*.86}L${w*.5} ${h*.74}L${w*.88} ${h*.86}L${w*.5} ${h*.98}z" fill="currentColor" opacity=".08"/><ellipse cx="${w/2}" cy="${h*.86}" rx="${w*.24}" ry="${h*.05}" fill="#000" opacity=".18"/>`;
+  return bed+solid(u=>f(14+u*.76),w/2,h*.12,h*.86,w/100,a,b,"g"+k,24,5)}
+function card(d){
+  return `<article class="card"><svg class="art" viewBox="0 0 200 150" aria-hidden="true">${mark(d,200,150)}</svg>
+  <div class="body"><span class="cat">${esc(d.cat)}</span><h3>${esc(d.name)}</h3>
+  <div class="tags">${d.stock>0?'<span class="tag">En stock</span>':""}${d.cus?'<span class="tag c">Personalizable</span>':""}</div>
+  <div class="row"><span class="price"><small>S/</small>${esc(money(d.price))}</span>
+  <span class="eta"><b>${esc(d.stock>0?"1 a 2 días":d.days+" días hábiles")}</b>entrega estimada</span></div><button class="add" type="button" data-sku="${esc(d.sku)}">Agregar al pedido</button></div></article>`;
+}
+const grid=document.getElementById("grid"),q=document.getElementById("q"),sort=document.getElementById("sort"),chips=document.getElementById("chips");
+function render(){
+  const t=q.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  let list=DATA.filter(d=>(cat==="Todas"||d.cat===cat)&&(!t||d.name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(t)));
+  const s=sort.value;
+  list.sort(s==="pa"?(a,b)=>a.price-b.price:s==="pd"?(a,b)=>b.price-a.price:s==="d"?(a,b)=>a.days-b.days||a.price-b.price:(a,b)=>a.name.localeCompare(b.name,"es"));
+  grid.innerHTML=list.length?list.map(card).join(""):'<p class="empty">No hay piezas con ese nombre. Prueba otra búsqueda o categoría.</p>';
+  document.getElementById("count").textContent=`${list.length} ${list.length===1?"pieza":"piezas"}${cat!=="Todas"?" en "+cat:""}`;
+}
+function drawChips(){CATS=["Todas",...Object.keys(PAL).filter(c=>DATA.some(d=>d.cat===c))];if(!CATS.includes(cat))cat="Todas";chips.innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;for(const x of chips.children)x.setAttribute("aria-pressed",x===b);render()});
+q.addEventListener("input",render);sort.addEventListener("change",render);
+function drawFacts(){const prices=DATA.map(d=>d.price);
+document.getElementById("facts").innerHTML=[[DATA.length,"piezas en catálogo"],["S/ "+money(Math.min(...prices)),"desde"],[Math.min(...DATA.map(d=>d.days))+" a "+Math.max(...DATA.map(d=>d.days))+" días","de entrega"]].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+document.getElementById("upd").textContent="Precios actualizados al "+UPDATED}
+
+/* hero: large layered figure */
+const hs=document.getElementById("hero");
+const drawHero=()=>{const W=hs.clientWidth,H=hs.clientHeight;if(!W||!H)return;const sz=Math.min(W,H*1.05),ox=(W-sz)/2,oy=(H-sz)/2;
+ let bed="";const cx=sz/2,cy=sz*.84;
+ /* print bed in perspective */
+ bed+=`<path d="M${cx-sz*.46} ${cy}L${cx} ${cy-sz*.13}L${cx+sz*.46} ${cy}L${cx} ${cy+sz*.13}z" fill="#2b2e33"/><path d="M${cx-sz*.46} ${cy}L${cx} ${cy+sz*.13}L${cx+sz*.46} ${cy}v${sz*.025}L${cx} ${cy+sz*.155}L${cx-sz*.46} ${cy+sz*.025}z" fill="#15171a"/>`;
+ for(let i=1;i<8;i++){const p=i/8;bed+=`<path d="M${cx-sz*.46+sz*.46*p} ${cy-sz*.13*p}L${cx+sz*.46*p} ${cy+sz*.13-sz*.13*p}" stroke="#3b3f46" stroke-width="1"/><path d="M${cx+sz*.46-sz*.46*p} ${cy-sz*.13*p}L${cx-sz*.46*p} ${cy+sz*.13-sz*.13*p}" stroke="#3b3f46" stroke-width="1"/>`}
+ bed+=`<ellipse cx="${cx}" cy="${cy}" rx="${sz*.2}" ry="${sz*.055}" fill="#000" opacity=".45"/>`;
+ const fig=u=>{const y=u;if(y<30)return 17*Math.sqrt(Math.max(0,1-((y-17)/14)**2));if(y<36)return 8;return 22*Math.sqrt(Math.max(0,1-((y-66)/32)**2))+ (y>92?6:0)};
+ const body=solid(fig,cx,sz*.12,cy,sz/100,"#ff6a1a","#f3f1ec","hero",40,7);
+ /* print head and gantry */
+ const gy=sz*.07;
+ const head=`<rect x="${sz*.04}" y="${gy-4}" width="${sz*.92}" height="8" rx="4" fill="#4a4e55"/><rect x="${cx+sz*.1}" y="${gy-sz*.05}" width="${sz*.16}" height="${sz*.09}" rx="6" fill="#5c6068"/><rect x="${cx+sz*.1}" y="${gy-sz*.05}" width="${sz*.16}" height="${sz*.02}" rx="6" fill="#7a7f88"/><path d="M${cx+sz*.165} ${gy+sz*.04}h${sz*.03}l-${sz*.01} ${sz*.03}h-${sz*.01}z" fill="#c9ccd2"/><circle cx="${cx+sz*.18}" cy="${gy+sz*.072}" r="3" fill="#ff8a45"/>`;
+ hs.innerHTML=`<g transform="translate(${ox},${oy})">${bed}${body}${head}</g>`};
+const ro=new ResizeObserver(drawHero);ro.observe(hs);
+const HEX={"Morado":"#6a3fa0","Amarillo":"#f5c518","Gris":"#8d9096","Naranja":"#ff7a1a","Blanco":"#ffffff","Negro":"#1b1b1d","Marron":"#7a4b2a","Verde":"#2f9e44","Aqua":"#5fd3c9","Rojo":"#d1302a","Verde grass":"#5bbf3a","Rosado":"#f39ac0","Arena desierto":"#d8c39a","Azul":"#2a62d6","Naranja calabaza":"#e56a12","Turquesa":"#1fb5b0","Verde oscuro":"#1f5c37","Marron cacao":"#5a3a26","Oro":"#c9a227","Violeta":"#8a4fd1","Beige":"#e8d9bd"};
+const hex=n=>HEX[n.charAt(0)+n.slice(1).toLowerCase()]||HEX[n]||"#999";
+function drawPal(){document.getElementById("pal").innerHTML=COLORS.map(c=>`<span><i style="background:${hex(c.n)}"></i>${esc(c.n)}</span>`).join("")}
+const $=id=>document.getElementById(id);
+let cart=[];try{cart=JSON.parse(localStorage.getItem("fig-cart")||"[]")}catch(e){cart=[]}
+cart=cart.filter(l=>DATA.some(d=>d.sku===l.sku));
+const save=()=>{try{localStorage.setItem("fig-cart",JSON.stringify(cart))}catch(e){}};
+let cur=null,qty=1,col="";
+function openAdd(sku){cur=DATA.find(d=>d.sku===sku);if(!cur)return;qty=1;col="";
+ $("addt").textContent=cur.name;$("adds").textContent="S/ "+money(cur.price)+" por unidad · "+(cur.stock>0?"en stock":cur.days+" días hábiles");
+ $("colbox").hidden=!cur.cus;$("txt").value="";$("qv").textContent=qty;$("adderr").textContent="";$("swl").textContent="Elige un color";
+ $("sw").innerHTML=COLORS.map(c=>`<button type="button" aria-pressed="false" aria-label="${esc(c.n)}" title="${esc(c.n)}" data-n="${esc(c.n)}" style="background:${hex(c.n)}"></button>`).join("");
+ $("addov").hidden=false;$("addok").focus()}
+$("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;col=b.dataset.n;for(const x of $("sw").children)x.setAttribute("aria-pressed",x===b);$("swl").textContent=col;$("adderr").textContent=""});
+$("qm").onclick=()=>{qty=Math.max(1,qty-1);$("qv").textContent=qty};
+$("qp").onclick=()=>{qty=Math.min(50,qty+1);$("qv").textContent=qty};
+$("addx").onclick=()=>{$("addov").hidden=true};
+$("addok").onclick=()=>{if(cur.cus&&!col){$("adderr").textContent="Elige un color para esta pieza.";return}
+ const txt=cur.cus?$("txt").value.trim():"";const same=cart.find(l=>l.sku===cur.sku&&l.col===col&&l.txt===txt);
+ if(same)same.q+=qty;else cart.push({sku:cur.sku,q:qty,col,txt});save();drawCart();$("addov").hidden=true};
+grid.addEventListener("click",e=>{const b=e.target.closest(".add");if(b)openAdd(b.dataset.sku)});
+function drawCart(){const n=cart.reduce((a,l)=>a+l.q,0);$("cartn").textContent=n;$("cartbtn").hidden=!n;
+ let tot=0;$("lines").innerHTML=cart.map((l,i)=>{const d=DATA.find(x=>x.sku===l.sku);const sub=d.price*l.q;tot+=sub;
+  return `<div class="li"><span><b>${l.q} × ${esc(d.name)}</b> · S/ ${esc(money(sub))}</span><button class="rm" type="button" data-i="${i}">Quitar</button><small>${esc([l.col&&"Color: "+l.col,l.txt&&"Texto: "+l.txt].filter(Boolean).join(" · ")||"Color según diseño")}</small></div>`}).join("")||'<p class="sub">Tu pedido está vacío.</p>';
+ $("ctot").textContent="S/ "+money(tot);msg()}
+const F=["cname","cphone","cdel","caddr","cdist","cref","cdate","cnote"];
+try{const s=JSON.parse(localStorage.getItem("fig-cli")||"{}");for(const k of F)if(s[k])$(k).value=s[k]}catch(e){}
+const v=k=>$(k).value.trim();
+let code="";
+function newCode(){const d=new Date(),p=n=>String(n).padStart(2,"0");code="PED-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
+newCode();
+function check(){if(!cart.length)return"Tu pedido está vacío.";if(!v("cname"))return"Escribe tu nombre.";if(v("cphone").replace(/\D/g,"").length<9)return"Escribe un celular válido (9 dígitos).";
+ if(v("cdel")==="Delivery"&&(!v("caddr")||!v("cdist")))return"Escribe tu dirección y distrito para el delivery.";return""}
+function msg(){$("addrbox").hidden=v("cdel")!=="Delivery";
+ const L=cart.map((l,i)=>{const d=DATA.find(x=>x.sku===l.sku);return `${i+1}. ${d.name} (${d.sku}) x${l.q}${l.col?" | Color: "+l.col:""}${l.txt?' | Texto: "'+l.txt+'"':""} | S/ ${money(d.price*l.q)}`});
+ const tot=cart.reduce((a,l)=>a+DATA.find(x=>x.sku===l.sku).price*l.q,0);
+ const days=Math.max(0,...cart.map(l=>{const d=DATA.find(x=>x.sku===l.sku);return d.stock>0?2:d.days}));
+ const dl=v("cdel")==="Delivery";
+ const t=["*HOJA DE PEDIDO - Figurama Studio*","Pedido: "+code,"","*Cliente*","Nombre: "+v("cname"),"Celular: "+v("cphone"),"Entrega: "+(dl?"Delivery":"Recojo en taller"),
+  ...(dl?["Dirección: "+v("caddr"),"Distrito: "+v("cdist"),...(v("cref")?["Referencia: "+v("cref")]:[])]:[]),
+  ...(v("cdate")?["Lo necesita para: "+v("cdate")]:[]),"","*Productos*",...L,"","Total referencial: S/ "+money(tot)+(dl?" + delivery":""),"Entrega estimada: "+days+" días hábiles",...(v("cnote")?["","Comentarios: "+v("cnote")]:[])].join("\n");
+ const bad=check(),s=$("send");
+ /* no href until the form is complete, so the viewer can't open an empty order */
+ if(bad){s.removeAttribute("href");s.setAttribute("aria-disabled","true");s.style.opacity=".55"}
+ else{s.href="https://wa.me/"+WSP+"?text="+encodeURIComponent(t);s.removeAttribute("aria-disabled");s.style.opacity=""}
+ try{const s={};for(const k of F)s[k]=$(k).value;localStorage.setItem("fig-cli",JSON.stringify(s))}catch(e){}}
+$("send").addEventListener("click",e=>{const m=check();$("carterr").textContent=m;if(m){e.preventDefault();e.stopPropagation();return}logOrder();setTimeout(()=>{newCode();msg()},800)},true);
+$("send").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!$("send").href){e.preventDefault();$("carterr").textContent=check()}});
+for(const k of F)$(k).addEventListener(k==="cdel"||k==="cdate"?"change":"input",()=>{$("carterr").textContent="";msg()});
+$("send").tabIndex=0;$("send").setAttribute("role","button");
+$("lines").addEventListener("click",e=>{const b=e.target.closest(".rm");if(!b)return;cart.splice(+b.dataset.i,1);save();drawCart();if(!cart.length)$("cartov").hidden=true});
+$("cartbtn").onclick=()=>{drawCart();$("cartov").hidden=false};
+$("cartx").onclick=()=>{$("cartov").hidden=true};
+for(const o of [$("addov"),$("cartov")])o.addEventListener("click",e=>{if(e.target===o)o.hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("addov").hidden=true;$("cartov").hidden=true}});
+function logOrder(){if(!API)return;try{const items=cart.map(l=>{const d=DATA.find(x=>x.sku===l.sku);return{sku:l.sku,name:d.name,q:l.q,col:l.col,txt:l.txt}});
+ const total=cart.reduce((a,l)=>a+DATA.find(x=>x.sku===l.sku).price*l.q,0);
+ fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({code,name:v("cname"),phone:v("cphone"),del:v("cdel"),addr:v("caddr"),dist:v("cdist"),ref:v("cref"),date:v("cdate"),note:v("cnote"),items,total})}).catch(()=>{})}catch(e){}}
+function refresh(){cart=cart.filter(l=>DATA.some(d=>d.sku===l.sku));drawChips();drawFacts();drawPal();render();drawCart()}
+refresh();
+if(API)fetch(API).then(r=>r.json()).then(j=>{if(!j||!Array.isArray(j.items)||!j.items.length)return;
+ DATA.splice(0,DATA.length,...j.items.filter(d=>d&&d.sku&&d.name&&typeof d.price==="number"));
+ if(Array.isArray(j.colors)&&j.colors.length)COLORS.splice(0,COLORS.length,...j.colors);
+ if(j.updated)UPDATED=String(j.updated);refresh()}).catch(()=>{});
+
+}
+</script>
+</body>
+</html>
