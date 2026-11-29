@@ -322,10 +322,11 @@ function logOrder(){if(!API)return;try{const items=cart.map(l=>{const d=DATA.fin
 function refresh(){cart=cart.filter(l=>DATA.some(d=>d.sku===l.sku));drawChips();drawFacts();drawPal();render();drawCart()}
 fetch("photos/photos.json").then(r=>r.json()).then(j=>{if(j&&typeof j==="object"){PHOTOS=j;render()}}).catch(()=>{});
 refresh();
-if(API)fetch(API).then(r=>r.json()).then(j=>{if(!j||!Array.isArray(j.items)||!j.items.length)return;
+function live(){if(API)fetch(API,{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j||!Array.isArray(j.items)||!j.items.length)return;
  DATA.splice(0,DATA.length,...j.items.filter(d=>d&&d.sku&&d.name&&typeof d.price==="number"));
  if(Array.isArray(j.colors)&&j.colors.length)COLORS.splice(0,COLORS.length,...j.colors);
- if(j.updated)UPDATED=String(j.updated);refresh()}).catch(()=>{});
+ if(j.updated)UPDATED=String(j.updated);refresh()}).catch(()=>{})}
+live();setInterval(live,300000);
 
 }
 </script>
