@@ -44,6 +44,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .count{color:var(--mute);font-size:14px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
 .card{transition:transform .25s ease,box-shadow .25s ease;transform:perspective(900px);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+img.art{object-fit:cover}
+#pv{margin:4px 0 6px}#pv canvas{max-width:100%;max-height:240px;width:auto;height:auto;margin:0 auto;border-radius:10px;display:block;background:var(--card)}#pv small{color:var(--mute);font-size:13px}
 .art{aspect-ratio:4/3;display:block;width:100%;background:radial-gradient(120% 90% at 30% 20%,light-dark(#ffffff,#2a2c30),light-dark(#e7e4de,#17181a));color:var(--ink)}
 .card:hover{transform:perspective(900px) rotateX(4deg) translateY(-4px);box-shadow:0 14px 28px -12px rgba(0,0,0,.35)}
 .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -146,6 +148,7 @@ textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border
 <button class="cartbtn" id="cartbtn" type="button" hidden>Ver pedido <b id="cartn">0</b></button>
 <div class="ov" id="addov" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="addt">
  <h2 id="addt"></h2><p class="sub" id="adds"></p>
+ <div id="pv" hidden><canvas id="pvc"></canvas><small id="pvn">Foto real</small></div>
  <div id="colbox"><label>Color</label><div class="sw" id="sw"></div><div class="swl" id="swl">Elige un color</div>
  <label for="txt">Nombre o texto (opcional)</label><input id="txt" maxlength="40" placeholder="Ej. Mariana"></div>
  <label>Cantidad</label><div class="qty"><button type="button" id="qm" aria-label="Menos">−</button><span id="qv">1</span><button type="button" id="qp" aria-label="Más">+</button></div>
@@ -175,6 +178,7 @@ const RAW=
 const DATA=RAW.items,COLORS=RAW.colors;
 const WSP="51950006758"; /* número de WhatsApp con código de país, solo dígitos. Ej: 51987654321 */
 let UPDATED="28/11/2026";
+let PHOTOS={};
 const API="https://script.google.com/macros/s/AKfycbxn7e9GXNoblyll7nvFS4zgM0vLr3ug6F7nsigpUhosmnW8jfWdmFnfE-SmfpvD0jtj/exec"; /* URL /exec del script de Google. Vacío = usa los datos incluidos en la página */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const PAL={"Navidad":["#c8322b","#2f7a4b"],"Figuras y coleccionables":["#ffb400","#7046b8"],"Hogar y regalos":["#ff6a1a","#3c3f45"],"Mascotas":["#c9a27a","#6b4a33"],"Gamer":["#2a62d6","#17181a"],"Llaveros":["#e04b8a","#ffb400"]};
@@ -204,7 +208,8 @@ function mark(d,w,h){
   const bed=`<path d="M${w*.12} ${h*.86}L${w*.5} ${h*.74}L${w*.88} ${h*.86}L${w*.5} ${h*.98}z" fill="currentColor" opacity=".08"/><ellipse cx="${w/2}" cy="${h*.86}" rx="${w*.24}" ry="${h*.05}" fill="#000" opacity=".18"/>`;
   return bed+solid(u=>f(14+u*.76),w/2,h*.12,h*.86,w/100,a,b,"g"+k,24,5)}
 function card(d){
-  return `<article class="card"><svg class="art" viewBox="0 0 200 150" aria-hidden="true">${mark(d,200,150)}</svg>
+  const art=PHOTOS[d.sku]?`<img class="art" src="photos/${encodeURIComponent(d.sku)}.webp" loading="lazy" alt="${esc(d.name)}">`:`<svg class="art" viewBox="0 0 200 150" aria-hidden="true">${mark(d,200,150)}</svg>`;
+  return `<article class="card">${art}
   <div class="body"><span class="cat">${esc(d.cat)}</span><h3>${esc(d.name)}</h3>
   <div class="tags">${d.stock>0?'<span class="tag">En stock</span>':""}${d.cus?'<span class="tag c">Personalizable</span>':""}</div>
   <div class="row"><span class="price"><small>S/</small>${esc(money(d.price))}</span>
@@ -253,8 +258,23 @@ function openAdd(sku){cur=DATA.find(d=>d.sku===sku);if(!cur)return;qty=1;col="";
  $("addt").textContent=cur.name;$("adds").textContent="S/ "+money(cur.price)+" por unidad · "+(cur.stock>0?"en stock":cur.days+" días hábiles");
  $("colbox").hidden=!cur.cus;$("txt").value="";$("qv").textContent=qty;$("adderr").textContent="";$("swl").textContent="Elige un color";
  $("sw").innerHTML=COLORS.map(c=>`<button type="button" aria-pressed="false" aria-label="${esc(c.n)}" title="${esc(c.n)}" data-n="${esc(c.n)}" style="background:${hex(c.n)}"></button>`).join("");
- $("addov").hidden=false;$("addok").focus()}
-$("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;col=b.dataset.n;for(const x of $("sw").children)x.setAttribute("aria-pressed",x===b);$("swl").textContent=col;$("adderr").textContent=""});
+ setupPv(cur);$("addov").hidden=false;$("addok").focus()}
+let pv=null;
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function setupPv(d){pv=null;const box=$("pv"),c=$("pvc"),ph=PHOTOS[d.sku];box.hidden=!ph;if(!ph)return;
+ try{const img=await loadImg("photos/"+encodeURIComponent(d.sku)+".webp");if(cur!==d)return;
+  c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0);
+  const base=x.getImageData(0,0,c.width,c.height);let m=null;$("pvn").textContent="Foto real";
+  if(ph.mask&&d.cus){const mi=await loadImg("photos/"+encodeURIComponent(d.sku)+"-mask.png");const t=document.createElement("canvas");t.width=c.width;t.height=c.height;const tx=t.getContext("2d");tx.drawImage(mi,0,0,c.width,c.height);m=tx.getImageData(0,0,c.width,c.height).data}
+  let lm=0,ms=0;const B=base.data,lum=new Float32Array(B.length/4);
+  for(let i=0,j=0;i<B.length;i+=4,j++){lum[j]=.299*B[i]+.587*B[i+1]+.114*B[i+2];if(m){const w=m[i]/255;lm+=lum[j]*w;ms+=w}}
+  pv={x,base,m,lum,lm:ms?lm/ms:1};if(col)paint(col)}catch(e){box.hidden=true}}
+function paint(name){if(!pv||!pv.m)return;const h=hex(name),t=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),tl=.299*t[0]+.587*t[1]+.114*t[2];
+ const B=pv.base.data,out=new ImageData(new Uint8ClampedArray(B),pv.base.width,pv.base.height),O=out.data,M=pv.m;
+ for(let i=0,j=0;i<B.length;i+=4,j++){const w=M[i]/255;if(w<.01)continue;const r=pv.lum[j]/pv.lm;
+  for(let k=0;k<3;k++){const v=tl>40?t[k]*r:t[k]+(r-1)*60;O[i+k]=B[i+k]*(1-w)+Math.max(0,Math.min(255,v))*w}}
+ pv.x.putImageData(out,0,0);$("pvn").textContent="Color referencial: "+name}
+$("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;col=b.dataset.n;for(const x of $("sw").children)x.setAttribute("aria-pressed",x===b);$("swl").textContent=col;$("adderr").textContent="";paint(col)});
 $("qm").onclick=()=>{qty=Math.max(1,qty-1);$("qv").textContent=qty};
 $("qp").onclick=()=>{qty=Math.min(50,qty+1);$("qv").textContent=qty};
 $("addx").onclick=()=>{$("addov").hidden=true};
@@ -300,6 +320,7 @@ function logOrder(){if(!API)return;try{const items=cart.map(l=>{const d=DATA.fin
  const total=cart.reduce((a,l)=>a+DATA.find(x=>x.sku===l.sku).price*l.q,0);
  fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({code,name:v("cname"),phone:v("cphone"),del:v("cdel"),addr:v("caddr"),dist:v("cdist"),ref:v("cref"),date:v("cdate"),note:v("cnote"),items,total})}).catch(()=>{})}catch(e){}}
 function refresh(){cart=cart.filter(l=>DATA.some(d=>d.sku===l.sku));drawChips();drawFacts();drawPal();render();drawCart()}
+fetch("photos/photos.json").then(r=>r.json()).then(j=>{if(j&&typeof j==="object"){PHOTOS=j;render()}}).catch(()=>{});
 refresh();
 if(API)fetch(API).then(r=>r.json()).then(j=>{if(!j||!Array.isArray(j.items)||!j.items.length)return;
  DATA.splice(0,DATA.length,...j.items.filter(d=>d&&d.sku&&d.name&&typeof d.price==="number"));
